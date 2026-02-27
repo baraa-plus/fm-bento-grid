@@ -1,0 +1,355 @@
+@font-face {
+  font-family: 'DM Sans';
+  src: url(assets/fonts/DMSans-VariableFont_opsz\,wght.ttf);
+  font-weight: 400 500;
+}
+
+@font-face {
+  font-family: 'DM Sans-Italic';
+  src: url(assets/fonts/DMSans-Italic-VariableFont_opsz\,wght.ttf);
+  font-weight: 400 500;
+}
+
+/* reset */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-size: 18px;
+  font-family: 'DM Sans';
+  font-weight: 400;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* variables */
+:root {
+  --clr-purple-100: hsl(254, 88%, 90%);
+  --clr-purple-500: hsl(256, 67%, 59%);
+  --clr-yellow-100: hsl(31, 66%, 93%);
+  --clr-yellow-500: hsl(39, 100%, 71%);
+  --clr-white: hsl(0, 0%, 100%);
+  --clr-black: hsl(0, 0%, 7%);
+}
+
+/* util */
+.purple {
+  color: var(--clr-purple-500);
+}
+
+.yellow {
+  color: var(--clr-yellow-500);
+}
+
+.title {
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: .9;
+  letter-spacing: -1px;
+}
+
+/* bento grid */
+.bento-grid {
+  min-height: 100vh;
+  padding: 1.5rem 1rem;
+  display: grid;
+  gap: 2rem;
+  background-color: hsl(0, 0%, 97%);
+
+  @media (min-width: 768px) {
+    max-height: 100vh;
+    padding: 1.5rem 19rem;
+    margin-inline: auto;
+    grid-template-columns: repeat(4, 200px);
+    grid-template-rows: auto 80px auto auto;
+    grid-template-areas:
+      'create stars stars social'
+      'create accounts maintain social'
+      'content accounts maintain social'
+      'content audience followers followers';
+  }
+}
+
+.stars {
+  display: grid;
+  gap: 1.5rem;
+  text-align: center;
+  background-color: var(--clr-purple-500);
+  color: var(--clr-white);
+  padding: 2rem;
+  border-radius: .5rem;
+  -webkit-border-radius: .5rem;
+  -moz-border-radius: .5rem;
+  -ms-border-radius: .5rem;
+  -o-border-radius: .5rem;
+
+  @media (min-width: 768px) {
+    grid-area: stars;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+    text-wrap: balance;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+
+  .italic {
+    font-family: 'DM Sans-Italic';
+  }
+
+  img {
+    width: 180px;
+    margin-inline: auto;
+  }
+
+  .rating {
+    display: grid;
+    gap: .5rem;
+    color: var(--clr-yellow-100);
+  }
+
+  p {
+    font-size: 1rem;
+    letter-spacing: normal;
+    font-weight: 400;
+  }
+}
+
+.accounts {
+  overflow: hidden;
+  background-color: var(--clr-white);
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+  border-radius: .5rem;
+  -webkit-border-radius: .5rem;
+  -moz-border-radius: .5rem;
+  -ms-border-radius: .5rem;
+  -o-border-radius: .5rem;
+
+  @media (min-width: 768px) {
+    grid-area: accounts;
+  }
+
+  img {
+    @media (min-width: 768px) {
+      min-width: 250px;
+    }
+  }
+}
+
+.maintain {
+  background-color: var(--clr-yellow-500);
+  padding: 1rem;
+  display: grid;
+  gap: .5rem;
+  overflow: hidden;
+  border-radius: .5rem;
+  -webkit-border-radius: .5rem;
+  -moz-border-radius: .5rem;
+  -ms-border-radius: .5rem;
+  -o-border-radius: .5rem;
+
+  @media (min-width: 768px) {
+    grid-area: maintain;
+  }
+
+  .maintain__wrapper {
+    max-width: 85%;
+
+    img {
+      transform: translateY(2.3rem);
+      -webkit-transform: translateY(2.3rem);
+      -moz-transform: translateY(2.3rem);
+      -ms-transform: translateY(2.3rem);
+      -o-transform: translateY(2.3rem);
+      max-width: 75%;
+    }
+
+    p {
+      margin-bottom: -1.5rem;
+    }
+  }
+}
+
+.social {
+  overflow: hidden;
+  background-color: var(--clr-purple-100);
+  padding: 2rem 1rem;
+  display: grid;
+  gap: 1.5rem;
+  text-align: center;
+  border-radius: .5rem;
+  -webkit-border-radius: .5rem;
+  -moz-border-radius: .5rem;
+  -ms-border-radius: .5rem;
+  -o-border-radius: .5rem;
+
+  @media (min-width: 768px) {
+    grid-area: social;
+    padding: 1rem;
+    align-content: center;
+  }
+
+  p {
+    text-wrap: pretty;
+    line-height: 1;
+
+    @media (min-width: 768px) {
+      text-align: left;
+    }
+  }
+
+  img {
+    @media (min-width: 768px) {
+      height: 220px;
+      transform: translateX(2rem);
+      -webkit-transform: translateX(2rem);
+      -moz-transform: translateX(2rem);
+      -ms-transform: translateX(2rem);
+      -o-transform: translateX(2rem);
+    }
+  }
+
+  p.text {
+    font-size: 1rem;
+    max-width: 90%;
+
+    @media (min-width: 768px) {
+      font-size: .875rem;
+    }
+  }
+}
+
+.followers {
+  background-color: var(--clr-purple-500);
+  padding: 1.5rem 3rem;
+  border-radius: .5rem;
+  display: grid;
+  gap: 1rem;
+  text-align: center;
+  color: var(--clr-white);
+
+  @media (min-width: 768px) {
+    grid-area: followers;
+    padding: 1rem;
+  }
+
+  .followers__wrapper {
+    @media (min-width: 768px) {
+      display: flex;
+      align-items: center;
+    }
+
+    img {
+      @media (min-width: 768px) {
+        width: 200px;
+      }
+    }
+
+    p {
+      font-size: 2rem;
+      margin-top: 2rem;
+
+      @media (min-width: 768px) {
+        margin: 0;
+        text-align: left;
+      }
+    }
+  }
+}
+
+.audience {
+  background-color: var(--clr-white);
+  padding: 1rem;
+  display: grid;
+  gap: .5rem;
+  border-radius: .5rem;
+  -webkit-border-radius: .5rem;
+  -moz-border-radius: .5rem;
+  -ms-border-radius: .5rem;
+  -o-border-radius: .5rem;
+
+  @media (min-width: 768px) {
+    grid-area: audience;
+  }
+
+  img {
+    width: 150px;
+    margin-top: .5rem;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+    font-weight: 500;
+  }
+
+  p {
+    font-size: 1rem;
+
+    @media (min-width: 768px) {
+      font-size: .875rem;
+    }
+  }
+}
+
+.create {
+  background-color: var(--clr-yellow-100);
+  padding: 1.5rem;
+  display: grid;
+  gap: 1.25rem;
+  border-radius: .5rem;
+  -webkit-border-radius: .5rem;
+  -moz-border-radius: .5rem;
+  -ms-border-radius: .5rem;
+  -o-border-radius: .5rem;
+
+  @media (min-width: 768px) {
+    grid-area: create;
+    align-content: center;
+  }
+
+  .purple {
+    font-weight: 500;
+    font-family: 'DM Sans-Italic';
+  }
+
+  img {
+    width: 150px;
+  }
+}
+
+.content {
+  background-color: var(--clr-yellow-500);
+  padding: 1.5rem;
+  border-radius: .5rem;
+  display: grid;
+  gap: 1.275rem;
+  -webkit-border-radius: .5rem;
+  -moz-border-radius: .5rem;
+  -ms-border-radius: .5rem;
+  -o-border-radius: .5rem;
+
+  @media (min-width: 768px) {
+    grid-area: content;
+    padding: 1rem;
+  }
+
+  p {
+    font-size: 1.875rem;
+  }
+
+  img {
+    width: 200px;
+  }
+}
